@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "productpedro",
+  "description": "Skills by Pedro Conchas for designing and deciding product UI with coding agents.",
+  "owner": {
+    "name": "Pedro Conchas",
+    "email": "pedro@productpedro.com"
+  },
+  "plugins": [
+    {
+      "name": "mockui",
+      "description": "See how a change to your app will look before anyone builds it. Claude Code or Codex draws today's screen next to one to three options, in your app's real colors, fonts, icons and content, and recommends one.",
+      "source": "./",
+      "category": "design"
+    }
+  ]
+}

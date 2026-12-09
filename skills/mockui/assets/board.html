@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topic, short description</title>
+
+<!-- mockui chrome: every class prefixed mk-. It comes from the skill when the board is built.
+     Leave this line as it is: never paste the chrome here, never read it, never restyle it. -->
+<style>/*embed:@mockui/board.css*/</style>
+<style>
+/* Frame, from the map: the product's real size. Frames are scaled as a whole, never redrawn.
+   --mk-piece is the narrowest a piece panel may get: the product's real width plus the panel padding. */
+:root{--mk-w:402px;--mk-h:874px;--mk-piece:320px}
+</style>
+
+<style>
+/* ===== Product styles. Tokens and component CSS read from the real source for this board. ===== */
+/* Fonts and base tokens come from the kit: start this block with its fonts.css and tokens.css,
+   pulled in with the kit's CSS include (SKILL.md, The file).
+   Default of every tweak and view variable goes on .mk-opt (.mk-flow in a flow board), where the
+   buttons write it:
+   .mk-opt{--photo:96px;--case:1}
+   Declared on the frame or below, the default wins and the buttons do nothing. */
+</style>
+</head>
+<body>
+<!-- Every label below is in English. Translate all of them, and the lang attribute, to the board's language. -->
+<!-- mk-head, mk-main and mk-side are the three blocks the page and the canvas lay out. Keep them. -->
+<main class="mk-page">
+
+  <!-- 1. Header -->
+  <header class="mk-head">
+    <div>
+      <p class="mk-kicker">Project · Area · theme, device · date</p>
+      <h1>What is being decided</h1>
+    </div>
+    <!-- Views: the same design with other content, in every frame at once. Nothing to choose, never a star.
+         Each sets a CSS variable on every option; the product CSS reads it with var(). Remove the group when there is none. -->
+    <div class="mk-tweaks">
+      <p class="mk-label">Views <span class="mk-help" tabindex="0" data-tip="The same design with other content, in every frame. Only to see the case; there is nothing to choose.">?</span></p>
+      <div class="mk-tweak" data-var="--case"><span>Show with</span><div><button data-v="1" aria-pressed="true">Case one</button><button data-v="2">Worst case</button></div></div>
+    </div>
+    <p class="mk-lead">One sentence, 25 words at most: what is decided here.</p>
+    <!-- The one account every frame shows, in product terms. Every component obeys it. -->
+    <p class="mk-state">Shown with: who is signed in and what they have</p>
+  </header>
+
+  <section class="mk-main">
+    <!-- 2 and 3. Today and the options side by side, each a frame under its name, so every option sits beside what it replaces. -->
+    <div class="mk-grid">
+      <!-- Today is the first frame. Remove it, and its part of the card, when the thing does not exist yet. -->
+      <figure class="mk-opt" data-mk="Today">
+        <figcaption><span class="mk-tag">Today</span><b>How it is, in a few words</b></figcaption>
+        <div class="mk-screen"><!-- current screen, from current code --></div>
+      </figure>
+      <figure class="mk-opt" data-mk="A · Name">
+        <figcaption><span class="mk-tag">A</span><b>Name</b></figcaption>
+        <div class="mk-screen"><!-- option A --></div>
+      </figure>
+      <!-- B and C: one more figure each, and one more part in the card. -->
+    </div>
+    <!-- The decision card: what is read, beside the frames. Each part speaks for the frame with the same data-mk.
+         With two or three options the chrome shows one part at a time, the chosen frame's, and adds the tabs. -->
+    <div class="mk-panel">
+      <!-- Two or three options only: the pick and its reason. Put mk-best on the recommended option's part; the card opens on it. -->
+      <!-- <p class="mk-why"><b>Pick A, Name.</b> One sentence of reason. <b>Second: B</b>, when it wins.</p> -->
+      <!-- Translated like every label. The chrome puts it under the tabs until the first touch; with one option it goes. -->
+      <p class="mk-hint">Tap a tab or a screen to see each option.</p>
+      <section class="mk-about" data-mk="Today">
+        <p><span class="mk-tag">Today</span>One line: what gets in the way today.</p>
+      </section>
+      <section class="mk-about" data-mk="A · Name">
+        <header><span class="mk-tag">A</span><b>Name</b></header>
+        <!-- Every difference from Today, one per line. What every option changes goes first in each: <li class="mk-shared">In all three: …</li> -->
+        <ul class="mk-changes">
+          <li>What this option changes</li>
+        </ul>
+        <!-- Optional. Tweaks: values to choose. Each sets a CSS variable on this option's frame; the product
+             CSS reads it with var(). data-rec stars the recommended (or agreed) setting. -->
+        <div class="mk-tweaks">
+          <p class="mk-label">Tweaks <span class="mk-help" tabindex="0" data-tip="Values to decide. The star marks the recommended one, or the one you already chose.">?</span></p>
+          <div class="mk-tweak" data-var="--photo"><span>Photo</span><div><button data-v="88px">88</button><button data-v="96px" data-rec aria-pressed="true">96</button><button data-v="104px">104</button></div></div>
+        </div>
+        <dl class="mk-facts">
+          <dt>Wins when</dt><dd>…</dd>
+          <dt>Costs</dt><dd>…</dd>
+          <dt>System</dt><dd>Uses what exists · or · Needs new: …</dd>
+        </dl>
+        <!-- On every option, never on Today. Copies "board title: option. tweak value, …" for the owner to paste in the chat. -->
+        <button class="mk-pick" type="button" data-done="Copied. Paste it in the chat">Copy pick</button>
+      </section>
+      <!-- LATER ROUNDS ONLY (references/rounds.md): the round before stays on the board, out of sight. Its figures
+           go, as they were, to the end of mk-grid (its flows, to the end of mk-flows); its parts of the card go in
+           one block here, newest round first. The chrome lists each round at the end of the card, a button per
+           option: it puts that option's frame beside the current ones and its part in the card. -->
+      <!--
+      <section class="mk-round" data-round="Round 1">
+        <p class="mk-said"><b>Round 1.</b> What the user said about it, in one line.</p>
+        <section class="mk-about" data-mk="A · Name"> as it was </section>
+      </section>
+      -->
+    </div>
+
+    <!-- LIVE BOARDS ONLY: replace the grid and the card above with this block. -->
+    <!--
+    <nav class="mk-switch" aria-label="Options">
+      <button data-show="a" aria-current="true">A · Name</button>
+      <button data-show="b">B · Name</button>
+    </nav>
+    <div class="mk-stage">
+      <div class="mk-viewport" data-variant="a" data-mk="A · Name">scrollable real content with the component in place</div>
+      <div class="mk-viewport" data-variant="b" data-mk="B · Name" hidden>…</div>
+    </div>
+    <div class="mk-grid"> one .mk-opt per option with only figcaption + .mk-facts + .mk-pick </div>
+    -->
+
+    <!-- FLOW BOARDS ONLY (references/flow.md): this block in place of the grid above; the card stays, one part per flow.
+         Today's path first when it is the problem, then each flow. Two or three stand side by side, a column
+         each, and read downward; one flow alone lies down, its lanes left to right. -->
+    <!--
+    <div class="mk-flows">
+      <section class="mk-flow" data-mk="Today">
+        <header><span class="mk-tag">Today</span><b>What goes wrong on the way</b>
+          <p class="mk-count"><span>Person, entry: <b>the number</b>.</span> <span>Other person: <b>does not get there</b>.</span></p></header>
+        <div class="mk-lanes"> lanes as below, ending in a .mk-node.mk-dead wherever the person gets lost </div>
+      </section>
+      <section class="mk-flow" data-mk="A · Name">
+        <header><span class="mk-tag">A</span><b>Name</b>
+          <p class="mk-count"><span>Person, entry: <b>1 tap</b>.</span> <span>Other person: <b>1 tap</b>.</span></p></header>
+        <div class="mk-lanes">
+          <section class="mk-lane">
+            <p class="mk-label">Who · what they are doing</p>
+            <div class="mk-steps">
+              <div class="mk-node">A step that stays as it is, in words<small>Same as today</small></div>
+              <div class="mk-arrow">What is tapped</div>
+              <div class="mk-step">
+                <p class="mk-stepn"><b>1</b>Step name</p>
+                <div class="mk-screen">a step that changes, drawn</div>
+                <ul class="mk-changes"><li>What this step changes</li></ul>
+              </div>
+              <div class="mk-arrow">What happens</div>
+              <div class="mk-step mk-shot">
+                <p class="mk-stepn"><b>2</b>Step name</p>
+                <div class="mk-scale">a system surface or a piece, at the product's real size</div>
+              </div>
+              <div class="mk-arrow">What happens</div>
+              <div class="mk-node">Where they end up<small>Arrives</small></div>
+            </div>
+            <p class="mk-branch"><b>If something else happens:</b> where that leads.</p>
+          </section>
+          <section class="mk-lane"> the other person, when there is one </section>
+        </div>
+      </section>
+    </div>
+    -->
+    <!-- In the card, a flow's part holds only its tweaks, facts and pick: no header and no lanes, which the flow
+         already shows. Its tab takes the flow's tag. Today's part stays, empty, so its tab can choose it. -->
+  </section>
+
+  <aside class="mk-side">
+    <!-- 4. Pieces: what changes, pulled out. Real size, and ×3 when small. -->
+    <section>
+      <h2>Pieces</h2>
+      <div class="mk-pieces">
+        <div class="mk-piece" data-mk="Piece · Name">
+          <p class="mk-label">Name · real size</p>
+          <div class="mk-row"><!-- component at 1:1 --></div>
+          <p class="mk-label" style="margin-top:20px">×3</p>
+          <div class="mk-row"><div class="mk-x3"><!-- same, enlarged --></div></div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. What comes next -->
+    <section>
+      <h2>What comes next</h2>
+      <ul class="mk-list">
+        <li><b>Piece</b> what implementing the pick touches, in product terms.</li>
+      </ul>
+    </section>
+  </aside>
+
+</main>
+
+<!-- The bar, fixed at the bottom of the window: the ways to see the board. Side by side, and the canvas:
+     the card at the left, the rest on a surface that pans and zooms up to real size. Translate its labels.
+     The chrome removes the bar from a board that cannot use it: leave it in. -->
+<nav class="mk-modes" aria-label="Ways to see the board" data-all="View all">
+  <button type="button" data-mode="grid" aria-pressed="true">Side by side</button>
+  <button type="button" data-mode="canvas">Canvas</button>
+</nav>
+
+<script>/*embed:@mockui/board.js*/</script>
+
+</body>
+</html>

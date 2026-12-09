@@ -1,0 +1,298 @@
+/* mockui chrome. Fixed: the same in every project and every board. kit.py puts it into the
+   board when it is built; it is never pasted into a board's source and never restyled with
+   product tokens. */
+:root{
+  --mk-bg:#ECECEA; --mk-panel:#FAFAF9; --mk-ink:#18181A;
+  --mk-soft:rgba(24,24,26,.72); --mk-faint:rgba(24,24,26,.56); --mk-line:rgba(24,24,26,.12);
+  /* Frame defaults. Each board sets its own --mk-w, --mk-h and --mk-piece from the map. */
+  --mk-w:402px; --mk-h:874px; --mk-piece:320px;
+  --mk-z:.74; --mk-zmax:.86; --mk-zmin:.7; /* --mk-z is set by board.js, up to --mk-zmax */
+  --mk-max:1480px;  /* the page at its widest; beside a decision card board.js narrows it to the frames and the card */
+  --mk-side:384px;  /* the column that is read: the views, the decision card, what comes next */
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--mk-bg);color:var(--mk-ink)}
+body{font:400 16px/24px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.mk-page{max-width:var(--mk-max);margin:0 auto;padding:24px 16px 104px}
+@media(min-width:720px){.mk-page{padding:24px 32px 112px}}
+.mk-kicker{font:400 12px/18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--mk-soft);margin:0 0 6px}
+.mk-page h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.8px;margin:0}
+.mk-page h2{font-size:20px;line-height:26px;font-weight:700;letter-spacing:-.4px;margin:0 0 12px}
+.mk-page h2~h2{margin-top:48px}
+.mk-lead,.mk-note{color:var(--mk-soft);max-width:80ch}
+.mk-lead{font-size:16px;line-height:24px;margin:12px 0 4px}
+.mk-note{font-size:14px;line-height:20px;margin:0 0 12px}
+.mk-state{font-size:13px;line-height:20px;color:var(--mk-faint);max-width:110ch;margin:0}
+.mk-note b,.mk-list b{color:var(--mk-ink);font-weight:600}
+.mk-list{color:var(--mk-soft);max-width:80ch;margin:0;padding-left:18px;font-size:14px;line-height:20px}
+.mk-list li{margin:0 0 8px}
+
+/* The page reads in two columns: what is read on the left, what is looked at on the right.
+   header: what is decided | the views, which change every frame
+   main:   the decision card | the frames
+   side:   what comes next   | the pieces
+   board.js sets mk-stack when the window, or the frames, leave no room for two columns:
+   then everything is one column, in the order of the source. */
+.mk-head:has(>.mk-tweaks),.mk-main:has(>.mk-panel),.mk-side:has(>section+section){display:grid;grid-template-columns:minmax(0,1fr) var(--mk-side);gap:24px 32px;align-items:start}
+.mk-main:has(>.mk-panel),.mk-side:has(>section+section){grid-template-columns:var(--mk-side) minmax(0,1fr)}
+.mk-page:not(.mk-stack) .mk-main>.mk-panel,.mk-con .mk-main>.mk-panel{order:-1}
+body:not(.mk-con) .mk-page:not(.mk-stack) .mk-side>section:first-child{order:1}
+.mk-head:has(>.mk-tweaks){align-items:end;row-gap:0}
+.mk-head>.mk-lead,.mk-head>.mk-state{grid-column:1/-1}
+.mk-main{margin-top:24px}
+.mk-side{margin-top:56px}
+.mk-stack :is(.mk-head,.mk-main,.mk-side){grid-template-columns:minmax(0,1fr)}
+.mk-stack .mk-head>.mk-tweaks{order:1;max-width:var(--mk-side);margin-top:12px}
+
+.mk-tag{display:inline-block;flex:none;font:600 11px/16px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.4px;padding:2px 7px;border-radius:4px;border:1px solid var(--mk-line);color:var(--mk-soft);margin-right:8px;vertical-align:2px}
+.mk-tag.mk-rec{background:var(--mk-ink);border-color:var(--mk-ink);color:#fff;margin:0 0 0 8px}
+
+/* Options, side by side. Each is a column: caption, tweaks, frame, facts and the pick button share
+   a row across options, so they line up whatever the caption's length. */
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(var(--mk-w)*var(--mk-z)),1fr));gap:40px 24px;margin-top:20px;align-items:start}
+.mk-opt{margin:0;width:calc(var(--mk-w)*var(--mk-z));max-width:100%;display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}
+.mk-opt>figcaption{grid-row:1}.mk-opt>.mk-tweaks{grid-row:2}.mk-opt>.mk-screen,.mk-opt>.mk-piece{grid-row:3}.mk-opt>.mk-facts{grid-row:4}.mk-opt>.mk-pick{grid-row:5}
+.mk-opt figcaption{margin-bottom:14px}
+.mk-opt figcaption b{font-size:17px;font-weight:700}
+.mk-opt figcaption p{font-size:14px;line-height:20px;color:var(--mk-soft);margin:6px 0 0}
+.mk-changes{margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px;color:var(--mk-soft)}
+.mk-changes li{position:relative;padding-left:14px;margin-top:4px}
+.mk-changes li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:1.5px;background:var(--mk-faint)}
+.mk-changes li.mk-shared{color:var(--mk-faint)}
+.mk-facts{margin:16px 0 0;font-size:13px;line-height:19px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px}
+.mk-facts dt{color:var(--mk-faint)}
+.mk-facts dd{margin:0;color:var(--mk-ink)}
+
+/* One option: what is read goes in a decision card beside the frames. The frames sit together,
+   each under one line with its name; the card holds today's problem, then the option with its
+   changes, tweaks, facts and pick. Each part speaks for the frame with the same data-mk. */
+.mk-main:has(>.mk-panel)>.mk-grid{grid-template-columns:repeat(auto-fill,calc(var(--mk-w)*var(--mk-z)));margin-top:0}
+/* not a column: its empty rows would leave their gaps around the frame */
+.mk-main:has(>.mk-panel) .mk-opt{display:block}
+.mk-main:has(>.mk-panel) .mk-opt>figcaption{display:flex;align-items:center;height:24px;margin-bottom:8px;white-space:nowrap}
+.mk-main:has(>.mk-panel) .mk-opt>figcaption b{font-size:14px;line-height:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.mk-panel{background:var(--mk-panel);border-radius:10px;padding:18px 20px}
+/* Two or three options: the card speaks for one frame at a time, the one chosen with its tabs or
+   by clicking a frame. board.js builds the tabs and sets mk-tabbed. Side by side, the shorter of the card and the frames stays in view while
+   the other is read (one taller than the window sticks by its foot, so its pick can be reached), and the page may grow wider than a text page to hold four of them. */
+.mk-page:has(>.mk-main>.mk-panel){--mk-max:1760px}
+.mk-page:not(.mk-stack) .mk-main:has(>.mk-panel)>:is(.mk-grid,.mk-flows,.mk-panel){position:sticky;top:24px}
+.mk-panel>.mk-why{max-width:none;margin:0 0 14px;padding:0;background:none;font-size:14px;line-height:20px}
+.mk-tabs{display:flex;gap:2px;padding:3px;margin:0 0 16px;border-radius:8px;background:rgba(24,24,26,.08)}
+.mk-tabs button{all:unset;cursor:pointer;flex:1;border-radius:6px;font:600 13px/30px system-ui,-apple-system,sans-serif;color:var(--mk-soft);text-align:center;white-space:nowrap}
+.mk-tabs button[aria-pressed=true]{background:#fff;color:var(--mk-ink)}
+.mk-tabs button:focus-visible{outline:2px solid var(--mk-ink);outline-offset:1px}
+.mk-tabs button:not([aria-pressed=true]):is(:hover,.mk-hot){background:rgba(255,255,255,.55);color:var(--mk-ink)}
+.mk-tabs button.mk-best::before{content:'';display:inline-block;width:14px;height:14px;margin:0 5px -2px 0;background:#F0A81C;-webkit-mask:var(--mk-star) center/contain no-repeat;mask:var(--mk-star) center/contain no-repeat}
+.mk-panel>.mk-tabs~.mk-about{margin:0;padding:0;border:0}
+/* The line under the tabs: what can be touched. board.js keeps it until the first touch, on the first board only. */
+.mk-hint{margin:-6px 0 14px;font-size:13px;line-height:18px;color:var(--mk-soft)}
+/* A frame and its tab, or its round's button, light up together under the cursor (board.js sets mk-hot on both). */
+:is(.mk-grid>.mk-opt,.mk-flows>.mk-flow).mk-hot:not([data-cur]) .mk-screen{outline:calc(2px/var(--mk-z)) solid rgba(24,24,26,.32);outline-offset:calc(2px/var(--mk-z))}
+.mk-grid>.mk-opt.mk-hot:not([data-cur])>figcaption .mk-tag,.mk-flows>.mk-flow.mk-hot:not([data-cur])>header>.mk-tag{border-color:var(--mk-ink);color:var(--mk-ink)}
+.mk-panel>.mk-tabs~.mk-about:not([data-cur]){display:none}
+/* the chosen frame: its letter filled and a line around it */
+.mk-tabbed .mk-opt{cursor:pointer}
+.mk-tabbed>.mk-grid>.mk-opt[data-cur]>figcaption .mk-tag{background:var(--mk-ink);border-color:var(--mk-ink);color:#fff}
+.mk-tabbed>.mk-grid>.mk-opt[data-cur]>.mk-screen{outline:calc(2px/var(--mk-z)) solid var(--mk-ink);outline-offset:calc(2px/var(--mk-z))}
+.mk-about+.mk-about{margin-top:14px;padding-top:14px;border-top:1px solid var(--mk-line)}
+.mk-about>header{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px}
+.mk-about>header b{font-size:18px;line-height:24px;font-weight:700;letter-spacing:-.3px}
+.mk-about>p{font-size:14px;line-height:20px;color:var(--mk-soft);margin:8px 0 0}
+.mk-panel .mk-about>:first-child{margin-top:0}   /* a flow's part starts at its tweaks or facts */
+.mk-about>p .mk-tag{vertical-align:1px}
+/* a tweak with long settings wraps inside the card instead of leaving it */
+.mk-panel .mk-tweak div{flex-wrap:wrap;max-width:100%}
+
+/* the pick, the one action of an option: copies it and its tweaks as they stand, as one line to paste in the chat */
+.mk-pick{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin-top:16px;border-radius:10px;background:var(--mk-ink);font:600 14px/40px system-ui,-apple-system,sans-serif;color:#fff;text-align:center}
+.mk-pick:hover{background:#000}
+.mk-pick:focus-visible{outline:2px solid var(--mk-ink);outline-offset:2px}
+
+/* why the recommended one, said where the options are */
+.mk-why{max-width:80ch;margin:0 0 4px;padding:14px 16px;border-radius:10px;background:var(--mk-panel);color:var(--mk-soft)}
+.mk-why b{color:var(--mk-ink);font-weight:600}
+
+/* a tweak: one adjustable value of an option (a size, a density, a number of lines).
+   A group in the header is a view: it changes every frame at once. */
+.mk-tweaks{margin:0 0 14px}
+.mk-head>.mk-tweaks{margin:0}
+.mk-about>.mk-tweaks{margin:16px 0 0}
+.mk-tweaks .mk-label{margin:0 0 6px}
+.mk-tweaks .mk-tweak+.mk-label{margin-top:14px}
+/* the ? beside a group name: says what the group is, on hover or focus */
+.mk-help{position:relative;display:inline-block;width:14px;height:14px;margin-left:4px;border-radius:50%;border:1px solid currentColor;font:600 9px/13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;text-align:center;cursor:help;vertical-align:1px}
+.mk-help::after{content:attr(data-tip);position:absolute;left:-6px;top:20px;z-index:5;width:230px;padding:8px 10px;border-radius:8px;background:var(--mk-ink);color:#fff;font:400 12px/17px system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;opacity:0;pointer-events:none;transition:opacity .12s}
+.mk-help:hover::after,.mk-help:focus::after{opacity:1}
+.mk-tweak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;margin-top:6px;font-size:14px;line-height:20px;color:var(--mk-soft)}
+.mk-tweak div{display:inline-flex;gap:2px;padding:3px;border-radius:8px;background:rgba(24,24,26,.08)}
+.mk-tweak button{all:unset;cursor:pointer;padding:0 10px;border-radius:6px;font:600 12.5px/26px system-ui,-apple-system,sans-serif;color:var(--mk-soft)}
+.mk-tweak button[aria-pressed=true]{background:#fff;color:var(--mk-ink)}
+/* the recommended or agreed setting of a tweak; a view never has one */
+.mk-tweak span,.mk-tweak button{white-space:nowrap}
+.mk-tweak button[data-rec]::before{content:'';display:inline-block;width:14px;height:14px;margin:0 5px -2px 0;background:#F0A81C;
+  -webkit-mask:var(--mk-star) center/contain no-repeat;mask:var(--mk-star) center/contain no-repeat}
+:root{--mk-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4.2l2.3 4.9 5.3.7-3.9 3.7 1 5.3L12 16.2l-4.7 2.6 1-5.3-3.9-3.7 5.3-.7z' stroke='%23000' stroke-width='3.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* Earlier rounds (references/rounds.md). Their frames stay in the grid and their parts in the card,
+   inside mk-round, out of sight. board.js lists each round in a row at the end of the card, mk-rounds: one
+   button per option. A chosen one shows its frame beside the current ones and its part, alone, in the card. */
+:is(.mk-grid,.mk-flows)>.mk-old:not([data-cur]),.mk-round:not(:has(>.mk-about[data-cur])),.mk-round>.mk-about:not([data-cur]){display:none}
+.mk-panel.mk-then>:is(.mk-about,.mk-why){display:none}
+.mk-round>.mk-about{margin:0;padding:0;border:0}
+.mk-said{margin:0 0 12px;padding:8px 12px;border-radius:8px;background:rgba(24,24,26,.06);font-size:13px;line-height:19px;color:var(--mk-soft)}
+.mk-said b{color:var(--mk-ink)}
+.mk-old{cursor:pointer}
+.mk-old[data-cur]>:is(figcaption,header) .mk-tag{background:var(--mk-ink);border-color:var(--mk-ink);color:#fff}
+.mk-old[data-cur] .mk-screen{outline:calc(2px/var(--mk-z)) solid var(--mk-ink);outline-offset:calc(2px/var(--mk-z))}
+.mk-rounds{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--mk-line)}
+.mk-rounds>span{display:inline-flex;align-items:center;gap:6px}
+.mk-rounds b{font-size:13px;line-height:20px;font-weight:600}
+.mk-rounds button{all:unset;cursor:pointer;font:600 11px/20px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.4px;padding:0 7px;border-radius:4px;border:1px solid var(--mk-line);color:var(--mk-soft)}
+.mk-rounds button:is(:hover,.mk-hot){border-color:var(--mk-ink);color:var(--mk-ink)}
+.mk-rounds button[aria-pressed=true]{background:var(--mk-ink);border-color:var(--mk-ink);color:#fff}
+.mk-rounds button:focus-visible{outline:2px solid var(--mk-ink);outline-offset:1px}
+
+/* a board from before that row: earlier rounds folded away under the current one */
+.mk-past{margin-top:64px;border-top:1px solid var(--mk-line);padding-top:20px}
+.mk-past>summary{cursor:pointer;font-size:17px;font-weight:700;color:var(--mk-soft)}
+.mk-past[open]>summary{color:var(--mk-ink)}
+.mk-past>.mk-why{margin-top:14px}
+.mk-past>.mk-panel{max-width:calc(var(--mk-side)*1.5);margin-top:20px}
+
+/* frames */
+.mk-screen{zoom:var(--mk-z);width:var(--mk-w);height:var(--mk-h);position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--mk-line);background:#fff}
+.mk-screen.mk-scroll{overflow-y:auto}
+.mk-piece{background:var(--mk-panel);border-radius:10px;padding:20px}
+.mk-pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--mk-piece)),1fr));gap:16px;align-items:stretch}
+.mk-label{font:400 11px/16px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mk-faint);margin:0 0 10px}
+.mk-x3{zoom:3}
+.mk-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+
+/* flow boards only. A flow's lanes of steps read left to right. These first rules also carry boards from
+   before the card, where each flow was a block of its own with its text inside. */
+.mk-flow{margin-top:28px;padding:24px;border-radius:14px;border:1px solid var(--mk-line);--mk-z:.5}
+.mk-flow.mk-best{border:1.5px solid var(--mk-ink)}
+.mk-flow>header b{font-size:19px;font-weight:700}
+.mk-count{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--mk-soft)}
+.mk-count b{font-size:14px!important;font-weight:600;color:var(--mk-ink)}
+.mk-flow>.mk-tweaks,.mk-flow>.mk-pick{max-width:340px}
+.mk-flow>.mk-tweaks{margin:16px 0 0}
+.mk-flow>.mk-facts{max-width:60ch;margin-top:22px}
+.mk-lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,640px),1fr));gap:32px 24px;margin-top:20px;align-items:start}
+.mk-lane>.mk-label{margin-bottom:14px}
+.mk-steps{display:flex;flex-wrap:wrap;align-items:center;row-gap:24px}
+/* a step that changes: a frame, or a piece (.mk-shot) inside .mk-scale, both at the flow's scale */
+.mk-step{flex:none;width:calc(var(--mk-w)*var(--mk-z))}
+.mk-step.mk-shot{width:auto}
+.mk-scale{zoom:var(--mk-z)}
+.mk-stepn{margin:0 0 8px;font-size:13px;line-height:18px;color:var(--mk-soft)}
+.mk-stepn b{display:inline-block;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--mk-ink);color:#fff;font:600 11px/18px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
+.mk-step .mk-changes{font-size:12.5px;line-height:17px;margin-top:10px}
+.mk-step .mk-changes li::before{top:8px}
+/* a step that does not change: words, no frame. mk-dead: where the person gets lost */
+.mk-node{flex:none;width:128px;padding:12px;border-radius:10px;background:var(--mk-panel);font-size:13px;line-height:18px}
+.mk-node small{display:block;margin-top:6px;font:400 10px/14px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.6px;text-transform:uppercase;color:var(--mk-faint)}
+.mk-node.mk-dead{background:none;border:1.5px dashed rgba(24,24,26,.4)}
+.mk-node.mk-dead small{color:#B3261E}
+/* what is tapped, or what happens, to reach the next step */
+.mk-arrow{flex:none;width:66px;position:relative;padding:0 5px 16px;text-align:center;font-size:11.5px;line-height:14px;color:var(--mk-soft)}
+.mk-arrow::after{content:'';position:absolute;left:6px;right:8px;bottom:6px;height:1.5px;background:var(--mk-ink)}
+.mk-arrow::before{content:'';position:absolute;right:5px;bottom:2.5px;border:4.5px solid transparent;border-left:7px solid var(--mk-ink);border-right:0}
+/* a "what if", under the lane where it happens */
+.mk-branch{margin:14px 0 0;font-size:13px;line-height:19px;color:var(--mk-soft);max-width:60ch}
+.mk-branch b{color:var(--mk-ink);font-weight:600}
+/* A flow board reads like the others: the flows are the frames, in mk-flows, and the decision card on
+   the left speaks for one at a time. A step keeps its number; what it changes, and each "what if", are
+   read in the card under the lane's name. One flow lies down: its lanes read left to right. */
+.mk-main:has(>.mk-flows)>.mk-panel{order:-1}
+.mk-flows{min-width:0;--mk-z:.5}
+.mk-flows>.mk-flow{margin:0;padding:0;border:0;border-radius:0}
+.mk-flows>.mk-flow+.mk-flow{margin-top:28px;padding-top:24px;border-top:1px solid var(--mk-line)}
+.mk-flows>.mk-flow>header b{font-size:17px;line-height:24px}
+.mk-tabbed>.mk-flows>.mk-flow{cursor:pointer}
+.mk-tabbed>.mk-flows>.mk-flow[data-cur]>header>.mk-tag{background:var(--mk-ink);border-color:var(--mk-ink);color:#fff}
+.mk-tabbed>.mk-flows:not(.mk-cols)>.mk-flow[data-cur] .mk-screen{outline:calc(2px/var(--mk-z)) solid var(--mk-ink);outline-offset:calc(2px/var(--mk-z))}
+.mk-about>.mk-label{margin:16px 0 0;font-size:11px;line-height:16px;color:var(--mk-faint)}
+.mk-about>.mk-label+.mk-changes{margin-top:6px}
+.mk-about>.mk-branch{margin:8px 0 0}
+.mk-changes li[data-n]{padding-left:26px}
+.mk-changes li[data-n]::before{content:attr(data-n);top:1px;width:18px;height:18px;border-radius:50%;background:var(--mk-ink);color:#fff;font:600 11px/18px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center}
+/* Two or three flows (board.js sets mk-cols): a column each, side by side like options. The path reads
+   downward, and board.js keeps the same step at the same height in every flow. */
+.mk-cols{display:grid;grid-template-columns:repeat(auto-fill,calc(var(--mk-w)*var(--mk-z)));gap:40px 24px;align-items:start}
+.mk-cols>.mk-flow{display:flex;flex-direction:column;transition:opacity .2s}
+/* From the first touch of a tab or a flow, the other flows dim, so the card's flow stands out at any step;
+   the cursor brings one back. Before that, the filled tag says which is chosen. */
+.mk-cols[data-touched]>.mk-flow:not([data-cur]){opacity:.4}
+.mk-cols[data-touched]>.mk-flow:not([data-cur]):hover{opacity:.75}
+@media (prefers-reduced-motion:reduce){.mk-cols>.mk-flow{transition:none}}
+.mk-cols>.mk-flow+.mk-flow{margin-top:0;padding-top:0;border-top:0}
+.mk-cols>.mk-flow>header b{font-size:15px;line-height:20px}
+.mk-cols .mk-count{font-size:13px;line-height:18px}
+.mk-cols .mk-count>span{display:block}
+.mk-cols .mk-lanes{display:flex;flex-direction:column;gap:28px;margin-top:16px}
+.mk-cols .mk-lane>.mk-label{margin-bottom:10px}
+.mk-cols .mk-steps{flex-direction:column;flex-wrap:nowrap;align-items:stretch;row-gap:0}
+.mk-cols .mk-node,.mk-cols .mk-step.mk-shot{width:auto}
+.mk-cols .mk-arrow{display:flex;align-items:center;width:auto;min-height:44px;padding:6px 0 12px 26px;text-align:left}
+.mk-cols .mk-arrow::after{left:8px;right:auto;top:4px;bottom:8px;width:1.5px;height:auto}
+.mk-cols .mk-arrow::before{left:4.25px;right:auto;bottom:3px;border:4.5px solid transparent;border-top:7px solid var(--mk-ink);border-bottom:0}
+
+/* live boards only */
+.mk-switch{position:sticky;top:12px;z-index:10;display:inline-flex;gap:2px;padding:4px;border-radius:10px;background:var(--mk-ink);margin:16px 0}
+.mk-switch button{all:unset;cursor:pointer;font:600 13px/28px -apple-system,sans-serif;padding:0 14px;border-radius:7px;color:rgba(255,255,255,.7)}
+.mk-switch button[aria-current=true]{background:rgba(255,255,255,.16);color:#fff}
+.mk-stage{border-radius:10px;border:1px solid var(--mk-line);overflow:hidden;background:#fff}
+.mk-stage [data-variant][hidden]{display:none}
+.mk-stage .mk-viewport{height:min(78vh,820px);overflow-y:auto;position:relative}
+
+/* The ways to see the board, in one bar fixed at the bottom of the window: side by side, and the
+   canvas, whose controls join the bar while it is open. board.js removes the bar from a board with
+   no canvas. */
+.mk-modes{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:10px;background:var(--mk-ink);white-space:nowrap}
+.mk-modes button{all:unset;cursor:pointer;font:600 13px/28px system-ui,-apple-system,sans-serif;padding:0 12px;border-radius:7px;color:rgba(255,255,255,.72)}
+.mk-modes button:hover{color:#fff}
+.mk-modes button[aria-pressed=true]{background:rgba(255,255,255,.18);color:#fff}
+.mk-modes button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.mk-modes i{width:1px;height:16px;margin:0 6px;background:rgba(255,255,255,.24)}
+.mk-modes output{font:600 12px/28px ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff;min-width:52px;text-align:center}
+.mk-modes .mk-c{display:none}
+.mk-con .mk-modes .mk-c{display:inline-block}
+/* boards from before the bar carry these two buttons: board.js builds the bar from them */
+.mk-flip,.mk-cbtn{display:none}
+
+/* canvas: the board on one surface that pans and zooms, frames up to real size, beside its card.
+   board.js wraps the page in .mk-board and docks the card outside it. */
+body.mk-con{overflow:hidden}
+.mk-con .mk-board{position:fixed;inset:0;z-index:50;background:var(--mk-bg);overflow:hidden;cursor:grab;touch-action:none;overscroll-behavior:none}
+.mk-con .mk-board.mk-drag{cursor:grabbing;user-select:none}
+/* header across the top, options or flows on the left, pieces and what comes next beside them */
+.mk-con .mk-world{position:absolute;left:0;top:0;max-width:none;margin:0;width:max-content;padding:80px;transform-origin:0 0;will-change:transform;display:grid;grid-template-columns:max-content 860px;column-gap:120px;align-items:start}
+.mk-con .mk-head{grid-column:1/-1;grid-row:1;max-width:1280px;margin-bottom:72px}
+.mk-con .mk-main{grid-column:1;grid-row:2;margin-top:0}
+.mk-con .mk-side{grid-column:2;grid-row:2;margin-top:0;grid-template-columns:minmax(0,1fr);row-gap:72px}
+.mk-con .mk-past{grid-column:1;grid-row:3}
+.mk-con .mk-main:has(>.mk-panel){grid-template-columns:calc(var(--mk-side)*1.5) max-content;column-gap:80px}
+/* words grow with the frames, so they still read when the canvas is zoomed out */
+.mk-con :is(.mk-head,.mk-main>h2,.mk-main>.mk-why,.mk-main>.mk-note,.mk-panel,.mk-past>summary,.mk-past>.mk-why,.mk-opt>figcaption,
+  .mk-side>:is(h2,.mk-note,.mk-list),.mk-side>section>:is(h2,.mk-note,.mk-list),:is(.mk-opt,.mk-flow)>:is(.mk-tweaks,.mk-facts,.mk-pick),
+  .mk-flow>header,.mk-lane>.mk-label,.mk-stepn,.mk-step>.mk-changes,.mk-node,.mk-arrow,.mk-branch){zoom:1.5}
+/* compare: every option in one row */
+.mk-con .mk-page .mk-grid{--mk-z:1;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:repeat(5,auto);gap:0 80px}
+/* flow: every lane in one row */
+.mk-con .mk-flow{--mk-z:1;width:max-content;margin-top:60px;padding:40px}
+.mk-con .mk-lanes{display:flex;gap:120px}
+.mk-con .mk-steps{flex-wrap:nowrap}
+/* flow with a card: the flows at real size beside it; columns stay columns */
+.mk-con .mk-flows{--mk-z:1}
+.mk-con .mk-flows>.mk-flow{width:max-content;margin-top:0;padding:0}
+.mk-con .mk-flows>.mk-flow+.mk-flow{margin-top:60px;padding-top:60px}
+.mk-con .mk-cols{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:var(--mk-w);gap:0 80px}
+.mk-con .mk-cols>.mk-flow{width:auto}
+.mk-con .mk-cols>.mk-flow+.mk-flow{margin-top:0;padding-top:0}
+.mk-con .mk-cols .mk-lanes{gap:60px}
+.mk-con .mk-panel .mk-about>.mk-branch{zoom:1}   /* the card already grows; not twice */
+/* the card, docked at the left out of the surface: at its size, whatever the zoom. Taller than the
+   window, it scrolls on its own.  ponytail: a card that tall is rare; split it if it happens. */
+body.mk-con>.mk-panel.mk-dock{position:fixed;left:24px;top:24px!important;width:var(--mk-side);box-sizing:border-box;max-height:calc(100vh - 48px);overflow:auto;z-index:55;zoom:1;margin:0}

@@ -1,0 +1,126 @@
+# mockui
+
+mockui is a skill for Claude Code and Codex that shows a UI change before anyone builds it. It draws today's screen next to one to three options, with your app's real tokens, components, icons and content, and recommends one. Your code stays untouched until you pick.
+
+![A mockui board: Mora's Your people screen today, next to two options, with a decision card on the left](docs/images/compare-options.webp)
+
+<sub>The Your people screen of [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291): today, A and B. [Open this board](https://pdrocb.github.io/mockui/examples/compare-options.html).</sub>
+
+## Install
+
+Claude Code:
+
+```text
+/plugin marketplace add pdrocb/mockui
+/plugin install mockui@productpedro
+```
+
+Claude Code, Codex and other agents:
+
+```bash
+npx skills add pdrocb/mockui
+```
+
+Start a new session after installing.
+
+## It starts with your design system
+
+On the first run, mockui reads your code for tokens, components, icons, fonts and real content. Then it:
+
+1. Tells you what it found: a design system, loose styles, or no UI. With no UI, it stops.
+2. Writes a map to `.claude/mockui.md` with file locations and your rules, never values.
+3. Builds an HTML kit of your components in `.claude/mockui/`. A piece rebuilds when its source changes.
+4. Renders the system on one page for you to check. Each correction you make becomes a rule.
+
+![The short version of Mora's design system: one screen beside its type, colors, radius, spacing, components and icons](docs/images/design-system.webp)
+
+<sub>Mora's design system, short version. [Open it](https://pdrocb.github.io/mockui/examples/design-system.html).</sub>
+
+## Use
+
+| You type | You get |
+| --- | --- |
+| `/mockui the profile header feels crowded` | Today plus two or three options |
+| `/mockui how does someone invite a friend from a notification?` | The flow, step by step |
+| `/mockui audit` | Up to five inconsistencies worth unifying |
+| `/mockui init` | The design system setup, again |
+
+Plain requests work too: "show me options for the profile header". Installed as a plugin, the command is `/mockui:mockui`. Boards use the language you write in.
+
+The board opens in your browser. Press **Copy pick** on the option you want and paste it in the chat. mockui builds it with the values you set, then checks the running app against the frame. To change direction, reply with what you'd change and it draws a new round on the same board.
+
+## What a board shows
+
+- **Today first**, then each option at real size with the same content.
+- **A recommendation**: the reason, what each option changes and costs, and which existing components it reuses.
+- **Tweaks** to try a size, label or density in place.
+- **Worst case**: the longest text your app allows, missing photos, zero and four-digit counts, the longest locale.
+- **Canvas** to zoom and pan the whole board.
+
+## Flows
+
+For questions about a path ("people never find this screen"), mockui draws each step in order. A step that changes shows its screen with the changes under it. A step that stays the same is one line.
+
+![A flow board: the steps of creating a moment in Mora, each screen with its changes listed under it](docs/images/flow.webp)
+
+<sub>Creating a moment in Mora. [Open this board](https://pdrocb.github.io/mockui/examples/flow.html).</sub>
+
+## Who it's for
+
+Product designers, product managers and frontend developers working on an app with a solid design base. The clearer you are about what to try, the better the options. A loose system works with less polish; start with `/mockui audit`.
+
+## Why I built it
+
+I used to design changes to Mora in a design tool and hand them to Claude Code as Markdown and screenshots. It was slow, and the designs went stale as the app changed. Designing inside Claude Code was faster, but a plan doesn't show a screen, and the mockups I asked for came out different every time. I turned what worked into a skill.
+
+## mockui, a design tool or a plain prompt
+
+| | mockui | Design tool | "Make me a mockup" |
+| --- | --- | --- | --- |
+| Your real tokens, components and content | Yes | If the library is up to date | Made-up styles |
+| Today's screen next to each option | Always | If you paste it in | Rarely |
+| A recommendation with reasons | Yes | Depends on the designer | Sometimes |
+| Worst-case content | Built in | By hand | No |
+| Code untouched until you pick | Yes | Yes | Often edits right away |
+
+## FAQ
+
+**Does it change my code?**
+Only after you pick. Until then it writes only to `.claude/`.
+
+**Does it replace Figma?**
+No. Use Figma for blank-canvas exploration and your team's library. Use mockui to decide the next change to an app that exists.
+
+**Does it work on a new app?**
+No. It needs screens to start from.
+
+**Web or mobile?**
+Both, at your app's real size.
+
+**Can I share a board?**
+Yes. A board is one self-contained HTML file and opens in any browser, offline too.
+
+**Does anything leave my machine?**
+mockui adds no service. Its scripts run locally and boards load nothing remote.
+
+## For developers
+
+- **Kit.** Each piece in `.claude/mockui/` stores a fingerprint of its source files. `kit.py check` lists stale pieces; `kit.py inline` packs fonts, photos and icons into one file per board.
+- **Requirements.** Python 3 (standard library) for the kit. Chrome, so the agent can screenshot and check a board before showing it. `cwebp` (`brew install webp`) to compress photos. Without Python, mockui reads everything from source on each run.
+- **Manual install.** Copy `skills/mockui` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
+
+```text
+skills/mockui/
+├── SKILL.md          the workflow the agent follows
+├── references/       flows, rounds, init and audit
+├── assets/           board template, CSS and script
+└── scripts/          kit.py and its tests
+examples/             the boards on this page
+.claude-plugin/       plugin and marketplace manifests
+```
+
+## About
+
+The examples come from [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291), an app where parents keep their kids' story, and the app mockui grew up on. Changes are in [CHANGELOG.md](CHANGELOG.md). MIT License.
+
+Made by Pedro Conchas · [pedro@productpedro.com](mailto:pedro@productpedro.com)

@@ -1,0 +1,25 @@
+{
+  "name": "mockui",
+  "displayName": "mockui",
+  "version": "1.0.0",
+  "description": "See how a change to your app will look before anyone builds it. Claude Code or Codex draws today's screen next to one to three options, in your app's real colors, fonts, icons and content, and recommends one.",
+  "author": {
+    "name": "Pedro Conchas",
+    "email": "pedro@productpedro.com",
+    "url": "https://github.com/pdrocb"
+  },
+  "homepage": "https://github.com/pdrocb/mockui",
+  "repository": "https://github.com/pdrocb/mockui",
+  "license": "MIT",
+  "keywords": [
+    "mockup",
+    "ui",
+    "ux",
+    "design",
+    "design-system",
+    "prototype",
+    "agent-skills",
+    "claude-code"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}
