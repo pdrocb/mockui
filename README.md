@@ -21,7 +21,7 @@ Claude Code, Codex and other agents:
 npx skills add pdrocb/mockui
 ```
 
-Start a new session after installing.
+Use one method per agent: in Claude Code, both installs give you two copies of the skill. Start a new session after installing.
 
 ## It starts with your design system
 

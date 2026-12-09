@@ -2,7 +2,7 @@
   "name": "mockui",
   "displayName": "mockui",
   "version": "1.1.0",
-  "description": "See how a change to your app will look before anyone builds it. Claude Code or Codex draws today's screen next to one to three options, in your app's real colors, fonts, icons and content, and recommends one.",
+  "description": "See a UI change before anyone builds it. Claude Code or Codex draws a mockup of today's screen next to one to three options, in your app's real colors, fonts, icons and content, and recommends one.",
   "author": {
     "name": "Pedro Conchas",
     "email": "pedro@productpedro.com",
