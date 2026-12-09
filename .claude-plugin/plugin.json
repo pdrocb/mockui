@@ -2,7 +2,7 @@
   "name": "mockui",
   "displayName": "mockui",
   "version": "1.1.0",
-  "description": "See a UI change before anyone builds it. Claude Code or Codex draws a mockup of today's screen next to one to three options, in your app's real colors, fonts, icons and content, and recommends one.",
+  "description": "Explore a UI change before anyone builds it. Your agent draws one to three mockups of a screen, component or flow next to what you have today, from your app's own design system and content. It recommends one. Mix the ones you like and go another round until you have the one to build.",
   "author": {
     "name": "Pedro Conchas",
     "email": "pedro@productpedro.com",
