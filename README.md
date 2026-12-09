@@ -4,7 +4,7 @@ mockui is a skill for Claude Code and Codex for exploring a UI change before any
 
 ![A mockui board: Mora's Your people screen today, next to two options, with a decision card on the left](docs/images/compare-options.webp)
 
-<sub>The Your people screen of [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291): today, A and B. [Open this board](https://www.productpedro.com/skills/mockui/examples/compare-options.html).</sub>
+<sub>Mora's Your people screen: today, A and B. [Open this board](https://www.productpedro.com/skills/mockui/examples/compare-options.html).</sub>
 
 ## Install
 
@@ -137,6 +137,6 @@ skills/mockui/
 
 ## About
 
-The examples come from [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291), an app where parents keep their kids' story, and the app mockui grew up on. More on [the mockui page](https://www.productpedro.com/skills/mockui). Changes are in [CHANGELOG.md](CHANGELOG.md). MIT License.
+More on [the mockui page](https://www.productpedro.com/skills/mockui). Changes are in [CHANGELOG.md](CHANGELOG.md). MIT License.
 
 Made by Pedro Conchas · [pedro@productpedro.com](mailto:pedro@productpedro.com)
