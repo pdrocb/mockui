@@ -42,7 +42,7 @@ On the first run, mockui reads your code for tokens, components, icons, fonts an
 | --- | --- |
 | `/mockui the profile header feels crowded` | Today plus two or three options |
 | `/mockui how does someone invite a friend from a notification?` | The flow, step by step |
-| `/mockui audit` | Up to five inconsistencies worth unifying |
+| `/mockui audit` | A plan of up to five fixes for inconsistencies, in the order to build them |
 | `/mockui init` | The design system setup, again |
 
 Plain requests work too: "show me options for the profile header". Installed as a plugin, the command is `/mockui:mockui`. Boards use the language you write in.

@@ -1,6 +1,6 @@
 ---
 name: mockui
-description: Proposes UI changes as high-fidelity HTML mockup boards for a product that already has an interface. Reads the project's real tokens, components, icons and content and delivers one self-contained board: how it is today, one to three options, the pieces that change, and a marked recommendation. Use when the user invokes /mockui, asks for a mockup, proposal, options or variants of a screen, section, component, flow or UI copy, wants to see a UI change or a plan already decided before it is built, or gives feedback on a board this skill made (that starts the next round). Also sets itself up in a project (init) and audits design consistency, returning at most five things worth unifying (audit). If a UI request has several reasonable answers and the user did not invoke it, offer it in one line. Not for creating a design system or a first interface from nothing.
+description: Proposes UI changes as high-fidelity HTML mockup boards for a product that already has an interface. Reads the project's real tokens, components, icons and content and delivers one self-contained board: how it is today, one to three options, the pieces that change, and a marked recommendation. Use when the user invokes /mockui, asks for a mockup, proposal, options or variants of a screen, section, component, flow or UI copy, wants to see a UI change or a plan already decided before it is built, or gives feedback on a board this skill made (that starts the next round). Also sets itself up in a project (init) and audits design consistency, returning a plan of at most five changes that unify it, in the order to build them (audit). If a UI request has several reasonable answers and the user did not invoke it, offer it in one line. Not for creating a design system or a first interface from nothing.
 argument-hint: "[init | audit] | [flow | options] <what to propose>"
 ---
 
@@ -31,7 +31,7 @@ never buys back fidelity.
 | `/mockui <request>` | Build a board for the request. Runs init first if the project has no map. |
 | `/mockui flow <request>`, `/mockui options <request>` | The same, with the shape settled: a path, or looks side by side (Step 2). |
 | `/mockui init` | Set up: map where the design lives, build the kit and the gallery. Load [references/init.md](references/init.md). |
-| `/mockui audit` | Optional. Judge the design's consistency and return at most five things worth unifying. Load [references/audit.md](references/audit.md). |
+| `/mockui audit` | Optional. Judge the design's consistency and return a plan: at most five changes that unify it, in the order to build them, all meant to be built. Load [references/audit.md](references/audit.md). |
 | `/mockui` | With no map, run init. With a map, say in three lines what can be asked, with two requests written out about this project's real screens. |
 | A reply to a board | No invocation needed. Read it with the table in Step 7 before doing anything. |
 

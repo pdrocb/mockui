@@ -82,6 +82,12 @@ BOARDS = {
                     '<section class="mk-about" data-mk="A3">' + SIZE + PICK + '</section>'
                     '<section class="mk-round" data-round="Round 2"><p class="mk-said">said</p><section class="mk-about" data-mk="A2">'
                     + SIZE + PICK + '</section><section class="mk-about" data-mk="B2">' + PICK + '</section></section></div>'),
+    # an audit's plan: steps in order, no Today and no tabs, one pick for the whole plan; tall enough to scroll in the canvas
+    'plan': board(VIEW, '<div class="mk-grid">' + ''.join(FRAME % (n, n, '', '') for n in ('1', '2', '3')) + '</div>'
+                  '<div class="mk-panel"><p class="mk-why">why</p><p class="mk-hint">Hint</p>'
+                  + ''.join('<section class="mk-about" data-mk="%s" style="height:500px"><header><span class="mk-tag">%s</span><b>Step</b></header>%s</section>'
+                            % (n, n, t) for n, t in (('1', SIZE), ('2', SIZE), ('3', '')))
+                  + '<button class="mk-pick" data-mk="Plan">Copy plan</button></div>'),
     # a flow board from before the card: each flow a block with its own text
     'flow': board(VIEW, '<section class="mk-flow" data-mk="A">' + SIZE + PICK + '</section>'),
     'live': board('', '<nav class="mk-switch"><button data-show="a" aria-current="true">A</button><button data-show="b">B</button></nav>'
@@ -126,6 +132,11 @@ if(canvas){ canvas.click();
   if(pc){ var fr=qa('.mk-world .mk-screen').filter(function(e){return e.offsetParent}).map(box), cr=box(pc), mid=cr[2]+24+(innerWidth-cr[2]-24)/2;
     R.dock=[pc.parentNode===document.body,getComputedStyle(pc).position,cr[2]-cr[0],Math.min.apply(0,fr.map(function(b){return b[0]}))>=cr[2]+24,
       Math.max.apply(0,fr.map(function(b){return b[2]}))<=innerWidth,out()];
+    var click=function(e){ var b=box(e), at={clientX:(b[0]+b[2])/2,clientY:(b[1]+b[3])/2,bubbles:true,pointerId:1};
+      q('.mk-board').dispatchEvent(new PointerEvent('pointerdown',at)); q('.mk-board').dispatchEvent(new PointerEvent('pointerup',at)); };
+    /* a plan: every step shows, and a click on the second frame brings its step to the top of the card */
+    if(q('.mk-panel>.mk-pick')){ var steps=qa('.mk-panel .mk-about'), two=steps[1]; click(opts[1].querySelector('.mk-screen'));
+      R.step=[steps.filter(function(p){return p.offsetParent}).length,pc.scrollTop>0,Math.round(two.getBoundingClientRect().top-pc.getBoundingClientRect().top)]; }
     /* a click on the first frame (a press and a release in one place) */
     var sc=opts[0].querySelector('.mk-screen'), b=box(sc), at={clientX:(b[0]+b[2])/2,clientY:(b[1]+b[3])/2,bubbles:true,pointerId:1};
     q('.mk-board').dispatchEvent(new PointerEvent('pointerdown',at)); q('.mk-board').dispatchEvent(new PointerEvent('pointerup',at));
@@ -203,6 +214,10 @@ assert rounds['called'] == ['Today,A3,B2', 'B2', True, 'true'], 'an earlier opti
 assert rounds['oldpick'] == ['T: B2'] and rounds['back'] == ['Today,A3', 'Today,A3'], 'it can be picked, and pressed again it leaves'
 assert rounds['frameback'] == 'Today,A3' and 'tabs' not in rounds, 'a current frame takes it away too'
 assert rounds['view'] == ['2'] * 4 and rounds['size'] == ['', '2', '', ''] and rounds['copied'] == ['T: A3. Size L']
+plan = R['plan']
+assert 'tabs' not in plan and plan['hint'] == [''], 'a plan has no tabs and no line under them'
+assert plan['size'] == ['2', '', ''] and plan['copied'] == ['T: Plan. 1 Size L; 2 Size S'], 'the plan pick carries every step\'s tweaks, each after its number'
+assert plan['dock'][:5] == [True, 'fixed', 384, True, True] and plan['step'] == [3, True, 18], 'in the canvas every step shows, and a click on a frame brings its step to the top of the card'
 assert flow['modes'] == ['grid', 'canvas'] and flow['view'] == ['2'] and flow['copied'] == ['T: A. Size L'] and flow['canvas'][0]
 assert live['modes'] == [] and live['shown'] == [True, False], 'a live board has no bar and still switches'
 print('board chrome: ok')

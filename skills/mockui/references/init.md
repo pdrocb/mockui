@@ -153,8 +153,8 @@ The hand-off answers "what do I do now?" in five lines at most:
   screen with a crowded header, a component that exists in three variants). Never generic
   examples.
 - When the level is Loose styles, or the same value was seen written by hand in many places:
-  one line saying boards already work as it is, and that `/mockui audit` finds the three to
-  five things worth unifying first. An offer, never a condition.
+  one line saying boards already work as it is, and that `/mockui audit` plans the three to
+  five changes worth unifying first. An offer, never a condition.
 
 ## Running it again
 

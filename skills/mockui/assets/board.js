@@ -183,13 +183,18 @@
   all('.mk-pick').forEach(function(b){
     var label=b.textContent;
     b.addEventListener('click',function(){
-      var o=b.closest('.mk-about,.mk-opt,.mk-flow'), parts=[];
-      all('.mk-tweak',o).forEach(function(t){
-        var set=t.querySelector('[aria-pressed=true]');
-        /* a tweak that is not on screen is not part of the pick */
-        if(set&&t.offsetParent&&t.querySelector('[data-rec]')) parts.push(t.querySelector('span').textContent.trim()+' '+set.textContent.trim());
+      /* A pick outside every part is a plan's (references/audit.md): every step's tweaks, each after its tag. */
+      var o=b.closest('.mk-about,.mk-opt,.mk-flow'), steps=o?[o]:all('.mk-about',card), parts=[];
+      steps.forEach(function(s){
+        var set=[];
+        all('.mk-tweak',s).forEach(function(t){
+          var got=t.querySelector('[aria-pressed=true]');
+          /* a tweak that is not on screen is not part of the pick */
+          if(got&&t.offsetParent&&t.querySelector('[data-rec]')) set.push(t.querySelector('span').textContent.trim()+' '+got.textContent.trim());
+        });
+        if(set.length) parts.push((o?'':tagOf(s)+' ')+set.join(', '));
       });
-      copy(document.title+': '+o.dataset.mk+(parts.length?'. '+parts.join(', '):''));
+      copy(document.title+': '+(o||b).dataset.mk+(parts.length?'. '+parts.join('; '):''));
       b.textContent=b.dataset.done||label; setTimeout(function(){ b.textContent=label; },1500);
     });
   });
@@ -279,6 +284,9 @@
         var t=document.elementFromPoint(e.clientX,e.clientY), o=t&&t.closest('.mk-opt,.mk-flows>.mk-flow'), sc=t&&t.closest('.mk-screen');
         if(o) o.click();
         if(sc) near(sc);
+        /* a plan has no tabs: the frame's step comes into view in the card instead */
+        var p=o&&!tabbed&&slot&&parts.filter(function(p){ return p.dataset.mk===o.dataset.mk; })[0];
+        if(p) card.scrollTop=p.offsetTop-18;
       });
       ['pointerup','pointercancel'].forEach(function(n){ board.addEventListener(n,function(){ drag=null; board.classList.remove('mk-drag'); }); });
     }

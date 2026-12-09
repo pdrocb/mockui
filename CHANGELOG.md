@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Audit as a plan.** `audit` returns its findings as steps in the order to build them, not as options to choose from. The board shows every step at once with one **Copy plan** button, you approve once, and the steps are built in order, each checked before the next.
+
 ## 1.0.0 · 2026-12-08
 
 First public release.
