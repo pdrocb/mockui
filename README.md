@@ -49,6 +49,18 @@ Plain requests work too: "show me options for the profile header". Installed as 
 
 The board opens in your browser. Press **Copy pick** on the option you want and paste it in the chat. mockui builds it with the values you set, then checks the running app against the frame. To change direction, reply with what you'd change and it draws a new round on the same board.
 
+## Which model to use
+
+In Claude Code, this is what I use:
+
+| You want | Model · effort |
+| --- | --- |
+| Options that move far from today's screen, to mix across rounds | Opus · xhigh |
+| To see a change you already defined | Opus · medium |
+| A new flow from a rough idea and some context | Fable · medium |
+
+xhigh gives the most varied options, but it takes much longer and uses more of your plan. Try lighter combinations first; for many changes they're enough.
+
 ## What a board shows
 
 - **Today first**, then each option at real size with the same content.
