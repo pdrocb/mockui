@@ -2,7 +2,7 @@
 
 mockui is a skill for Claude Code and Codex that shows a UI change before anyone builds it. It draws today's screen next to one to three options, with your app's real tokens, components, icons and content, and recommends one. Your code stays untouched until you pick.
 
-![A mockui board: Mora's Your people screen today, next to two options, with a decision card on the left](docs/images/compare-options.webp)
+[![A mockui board: Mora's Your people screen today, next to two options, with a decision card on the left](docs/images/compare-options.webp)](https://www.productpedro.com/skills/mockui/examples/compare-options.html)
 
 <sub>The Your people screen of [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291): today, A and B. [Open this board](https://www.productpedro.com/skills/mockui/examples/compare-options.html).</sub>
 
@@ -32,7 +32,7 @@ On the first run, mockui reads your code for tokens, components, icons, fonts an
 3. Builds an HTML kit of your components in `.claude/mockui/`. A piece rebuilds when its source changes.
 4. Renders the system on one page for you to check. Each correction you make becomes a rule.
 
-![The short version of Mora's design system: one screen beside its type, colors, radius, spacing, components and icons](docs/images/design-system.webp)
+[![The short version of Mora's design system: one screen beside its type, colors, radius, spacing, components and icons](docs/images/design-system.webp)](https://www.productpedro.com/skills/mockui/examples/design-system.html)
 
 <sub>Mora's design system, short version. [Open it](https://www.productpedro.com/skills/mockui/examples/design-system.html).</sub>
 
@@ -73,7 +73,7 @@ xhigh gives the most varied options, but it takes much longer and uses more of y
 
 For questions about a path ("people never find this screen"), mockui draws each step in order. A step that changes shows its screen with the changes under it. A step that stays the same is one line.
 
-![A flow board: the steps of creating a moment in Mora, each screen with its changes listed under it](docs/images/flow.webp)
+[![A flow board: the steps of creating a moment in Mora, each screen with its changes listed under it](docs/images/flow.webp)](https://www.productpedro.com/skills/mockui/examples/flow.html)
 
 <sub>Creating a moment in Mora. [Open this board](https://www.productpedro.com/skills/mockui/examples/flow.html).</sub>
 
