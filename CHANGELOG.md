@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Audit as a plan.** `audit` returns its findings as steps in the order to build them, not as options to choose from. The board shows every step at once with one **Copy plan** button, you approve once, and the steps are built in order, each checked before the next.
+- **Examples on productpedro.com.** The three example boards moved to [productpedro.com/skills/mockui](https://www.productpedro.com/skills/mockui), so installing mockui downloads about 0.6 MB instead of 4.2 MB.
 
 ## 1.0.0 · 2026-12-08
 

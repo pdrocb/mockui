@@ -4,7 +4,7 @@ mockui is a skill for Claude Code and Codex that shows a UI change before anyone
 
 ![A mockui board: Mora's Your people screen today, next to two options, with a decision card on the left](docs/images/compare-options.webp)
 
-<sub>The Your people screen of [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291): today, A and B. [Open this board](https://pdrocb.github.io/mockui/examples/compare-options.html).</sub>
+<sub>The Your people screen of [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291): today, A and B. [Open this board](https://www.productpedro.com/skills/mockui/examples/compare-options.html).</sub>
 
 ## Install
 
@@ -34,7 +34,7 @@ On the first run, mockui reads your code for tokens, components, icons, fonts an
 
 ![The short version of Mora's design system: one screen beside its type, colors, radius, spacing, components and icons](docs/images/design-system.webp)
 
-<sub>Mora's design system, short version. [Open it](https://pdrocb.github.io/mockui/examples/design-system.html).</sub>
+<sub>Mora's design system, short version. [Open it](https://www.productpedro.com/skills/mockui/examples/design-system.html).</sub>
 
 ## Use
 
@@ -75,7 +75,7 @@ For questions about a path ("people never find this screen"), mockui draws each 
 
 ![A flow board: the steps of creating a moment in Mora, each screen with its changes listed under it](docs/images/flow.webp)
 
-<sub>Creating a moment in Mora. [Open this board](https://pdrocb.github.io/mockui/examples/flow.html).</sub>
+<sub>Creating a moment in Mora. [Open this board](https://www.productpedro.com/skills/mockui/examples/flow.html).</sub>
 
 ## Who it's for
 
@@ -127,12 +127,11 @@ skills/mockui/
 ├── references/       flows, rounds, init and audit
 ├── assets/           board template, CSS and script
 └── scripts/          kit.py and its tests
-examples/             the boards on this page
 .claude-plugin/       plugin and marketplace manifests
 ```
 
 ## About
 
-The examples come from [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291), an app where parents keep their kids' story, and the app mockui grew up on. Changes are in [CHANGELOG.md](CHANGELOG.md). MIT License.
+The examples come from [Mora](https://apps.apple.com/app/mora-family-journal-and-album/id6826450291), an app where parents keep their kids' story, and the app mockui grew up on. More on [the mockui page](https://www.productpedro.com/skills/mockui). Changes are in [CHANGELOG.md](CHANGELOG.md). MIT License.
 
 Made by Pedro Conchas · [pedro@productpedro.com](mailto:pedro@productpedro.com)
